@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ម៉ឺនុយរូបភាព - Nav & Dropdown</title>
+
+  <!-- ប្ដូរ YOUR-REPO-NAME ទៅជាឈ្មោះ repository ពិតរបស់អ្នក -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="ម៉ឺនុយរូបភាព - Navigation & Dropdown" />
+  <meta property="og:description" content="គម្រោង Navigation bar និង Drop-down មានរូបភាព សរសេរដោយ HTML, CSS និង JS" />
+  <meta property="og:url" content="https://vsl320533.github.io/YOUR-REPO-NAME/" />
+  <meta property="og:image" content="https://vsl320533.github.io/YOUR-REPO-NAME/pic-1.jpg" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a href="#" class="brand">MyGallery</a>
+
+    <nav class="nav-menu">
+      <a href="#top" class="nav-link">ទំព័រដើម</a>
+
+      <div class="dropdown" id="photoDropdown">
+        <button type="button" class="drop-btn" id="dropToggle">
+          រូបភាព ▾
+        </button>
+
+        <div class="dropdown-panel" id="dropPanel">
+          <button type="button" class="drop-item" data-img="pic-1.jpg" data-title="រូបភាពទី១">
+            <img src="pic-1.jpg" alt="រូបភាពទី១" />
+            <span>រូបភាពទី១</span>
+          </button>
+
+          <button type="button" class="drop-item" data-img="pic-2.jpg" data-title="រូបភាពទី២">
+            <img src="pic-2.jpg" alt="រូបភាពទី២" />
+            <span>រូបភាពទី២</span>
+          </button>
+
+          <button type="button" class="drop-item" data-img="pic-3.jpg" data-title="រូបភាពទី៣">
+            <img src="pic-3.jpg" alt="រូបភាពទី៣" />
+            <span>រូបភាពទី៣</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="showcase" id="top">
+    <div class="preview-card">
+      <h1 id="activeTitle">រូបភាពទី១</h1>
+      <img id="activeImage" src="pic-4.jpg" alt="រូបភាពបង្ហាញ" />
+      <p class="hint">ចុចលើម៉ឺនុយ «រូបភាព ▾» ដើម្បីជ្រើសរើសរូបភាពផ្សេងៗ</p>
+    </div>
+  </main>
+
+  <script>
+    const dropToggle = document.getElementById("dropToggle");
+    const dropPanel = document.getElementById("dropPanel");
+    const activeImage = document.getElementById("activeImage");
+    const activeTitle = document.getElementById("activeTitle");
+    const dropItems = document.querySelectorAll(".drop-item");
+
+    dropToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      dropPanel.classList.toggle("open");
+    });
+
+    dropItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        const imgSrc = item.getAttribute("data-img");
+        const titleText = item.getAttribute("data-title");
+
+        activeImage.src = imgSrc;
+        activeImage.alt = titleText;
+        activeTitle.textContent = titleText;
+        dropPanel.classList.remove("open");
+      });
+    });
+
+    document.addEventListener("click", () => {
+      dropPanel.classList.remove("open");
+    });
+  </script>
+</body>
+</html>
