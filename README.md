@@ -1,2 +1,2 @@
-# nav-dropdownd-gallery
+# nav-dropdown-gallery
 Navigation -demo
