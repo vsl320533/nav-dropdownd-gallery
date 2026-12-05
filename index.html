@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ម៉ឺនុយរូបភាព - Nav & Dropdown</title>
 
-  <!-- ប្ដូរ YOUR-REPO-NAME ទៅជាឈ្មោះ repository ពិតរបស់អ្នក -->
   <meta property="og:type" content="website" />
   <meta property="og:title" content="ម៉ឺនុយរូបភាព - Navigation & Dropdown" />
   <meta property="og:description" content="គម្រោង Navigation bar និង Drop-down មានរូបភាព សរសេរដោយ HTML, CSS និង JS" />
   <meta property="og:url" content="https://vsl320533.github.io/nav-dropdown-gallery/" />
   <meta property="og:image" content="https://vsl320533.github.io/nav-dropdown-gallery/pic-1.jpg" />
+  <meta property="og:image:alt" content="ម៉ឺនុយរូបភាព - Navigation & Dropdown" />
 
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -41,6 +41,11 @@
             <img src="pic-3.jpg" alt="រូបភាពទី៣" />
             <span>រូបភាពទី៣</span>
           </button>
+
+          <button type="button" class="drop-item" data-img="pic-4.jpg" data-title="រូបភាពទី៤">
+            <img src="pic-4.jpg" alt="រូបភាពទី៤" />
+            <span>រូបភាពទី៤</span>
+          </button>
         </div>
       </div>
     </nav>
@@ -49,7 +54,7 @@
   <main class="showcase" id="top">
     <div class="preview-card">
       <h1 id="activeTitle">រូបភាពទី១</h1>
-      <img id="activeImage" src="pic-4.jpg" alt="រូបភាពបង្ហាញ" />
+      <img id="activeImage" src="pic-1.jpg" alt="រូបភាពទី១" />
       <p class="hint">ចុចលើម៉ឺនុយ «រូបភាព ▾» ដើម្បីជ្រើសរើសរូបភាពផ្សេងៗ</p>
     </div>
   </main>
