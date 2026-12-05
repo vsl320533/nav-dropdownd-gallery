@@ -15,10 +15,14 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <header class="navbar">
+    <header class="navbar">
     <a href="#" class="brand">MyGallery</a>
 
-    <nav class="nav-menu">
+    <button type="button" class="menu-toggle" id="menuToggle" aria-label="បើកបិទម៉ឺនុយ" aria-expanded="false">
+      ☰
+    </button>
+
+    <nav class="nav-menu" id="navMenu">
       <a href="#top" class="nav-link">ទំព័រដើម</a>
 
       <div class="dropdown" id="photoDropdown">
@@ -51,6 +55,7 @@
     </nav>
   </header>
 
+
   <main class="showcase" id="top">
     <div class="preview-card">
       <h1 id="activeTitle">រូបភាពទី១</h1>
@@ -59,12 +64,21 @@
     </div>
   </main>
 
-  <script>
+    <script>
+    const menuToggle = document.getElementById("menuToggle");
+    const navMenu = document.getElementById("navMenu");
     const dropToggle = document.getElementById("dropToggle");
     const dropPanel = document.getElementById("dropPanel");
     const activeImage = document.getElementById("activeImage");
     const activeTitle = document.getElementById("activeTitle");
     const dropItems = document.querySelectorAll(".drop-item");
+
+    menuToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const isOpen = navMenu.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(isOpen));
+      menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
 
     dropToggle.addEventListener("click", (e) => {
       e.stopPropagation();
@@ -79,13 +93,33 @@
         activeImage.src = imgSrc;
         activeImage.alt = titleText;
         activeTitle.textContent = titleText;
+
         dropPanel.classList.remove("open");
+        navMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
+      });
+    });
+
+    document.querySelectorAll(".nav-link").forEach((link) => {
+      link.addEventListener("click", () => {
+        navMenu.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.textContent = "☰";
       });
     });
 
     document.addEventListener("click", () => {
       dropPanel.classList.remove("open");
+      navMenu.classList.remove("open");
+      menuToggle.setAttribute("aria-expanded", "false");
+      menuToggle.textContent = "☰";
+    });
+
+    navMenu.addEventListener("click", (e) => {
+      e.stopPropagation();
     });
   </script>
+
 </body>
 </html>

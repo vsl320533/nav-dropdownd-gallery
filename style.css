@@ -132,3 +132,62 @@ body {
   color: #475569;
 }
 
+.menu-toggle {
+  display: none;
+  background: transparent;
+  color: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 8px;
+  font-size: 1.35rem;
+  line-height: 1;
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+@media (max-width: 640px) {
+  .navbar {
+    position: relative;
+  }
+
+  .menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+    padding: 14px 16px;
+    background: #0f172a;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    z-index: 100;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-menu .dropdown {
+    width: 100%;
+  }
+
+  .nav-menu .drop-btn {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .nav-menu .dropdown-panel {
+    position: static;
+    margin-top: 8px;
+    box-shadow: none;
+  }
+}
+
+
